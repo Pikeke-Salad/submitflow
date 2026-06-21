@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+  body{width:300px;margin:0;font-family:'Noto Sans SC',system-ui,sans-serif;color:#0d1027;background:#f6f6fd}
+  .head{background:linear-gradient(135deg,#7d6fff,#ff5d9e);color:#fff;padding:14px 16px}
+  .head b{font-size:16px;font-family:'Archivo',sans-serif;font-weight:800}
+  .head .s{font-size:11px;opacity:.9;margin-top:2px}
+  .body{padding:14px 16px}
+  .stat{font-size:12px;padding:7px 10px;border-radius:9px;margin-bottom:12px}
+  .stat.on{background:rgba(31,185,138,.14);color:#0e8c66}
+  .stat.off{background:rgba(255,122,89,.16);color:#d2502c}
+  label{font-size:11.5px;font-weight:600;color:#3a3f63;display:block;margin-bottom:5px}
+  input{width:100%;box-sizing:border-box;border:1px solid rgba(13,16,39,.12);border-radius:9px;padding:8px 10px;font-size:13px}
+  button{width:100%;border:none;cursor:pointer;border-radius:10px;padding:10px;margin-top:10px;
+    background:linear-gradient(135deg,#7d6fff,#6a5cff);color:#fff;font-weight:600;font-size:13px;font-family:inherit}
+  button.ghost{background:#ebebf7;color:#6a5cff}
+  .hint{font-size:11px;color:#6b6f8d;line-height:1.6;margin-top:12px}
+  a{color:#6a5cff;text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="head"><b>🎯 投稿管家 SubmitFlow</b><div class="s">收赛 · 解析规格 · 自动填表</div></div>
+  <div class="body">
+    <div id="stat" class="stat off">检测后端连接…</div>
+    <label>SubmitFlow 后端地址</label>
+    <input id="api" placeholder="http://localhost:4000" />
+    <button id="save" class="ghost">保存地址</button>
+    <button id="collectpage">＋ 收录当前页为比赛</button>
+    <div id="collectmsg" class="hint"></div>
+    <button id="open">打开 App 主面板 ↗</button>
+
+    <div style="margin-top:14px;border-top:1px solid rgba(13,16,39,.08);padding-top:12px">
+      <label>📌 把【当前页】设为某比赛的官网</label>
+      <select id="missing" style="margin-bottom:8px"><option>加载缺官网的比赛…</option></select>
+      <button id="setofficial" class="ghost">用当前标签页链接补全官网</button>
+      <div id="setmsg" class="hint"></div>
+    </div>
+
+    <div class="hint">
+      在比赛页面会出现「收赛」浮标；在投稿表单页会出现「自动填表」按钮。<br>
+      需先在终端启动 App 后端与前端（见 README）。
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

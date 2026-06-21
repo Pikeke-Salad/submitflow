@@ -1,0 +1,22 @@
+node_modules/
+server/node_modules/
+web/node_modules/
+
+# 上传的用户文件（Railway 上用持久卷，本地不入库）
+server/data/uploads/
+server/data/adapted/
+server/data/generated/
+
+# SQLite WAL 文件（仅运行时需要）
+server/data/*.db-wal
+server/data/*.db-shm
+
+# 密钥（不要提交）
+server/data/.auth_secret
+server/.env
+
+# 前端构建产物（部署时重新构建）
+web/dist/
+
+# 系统
+.DS_Store
